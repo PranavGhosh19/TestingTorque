@@ -16,31 +16,34 @@ export default function AdminLayout({
   const { isHydrated, isLoggedIn, user, role } = useStore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
 
-  // /admin/login is the URL-accessible login page
-  const isLoginPage =
-    pathname === '/admin/login' || pathname.startsWith('/admin/login/');
+  // /admin is the public Area Manager business opportunity page, and /admin/login is the authentication page
+  const isPublicAdminRoute =
+    pathname === '/admin' ||
+    pathname === '/admin/' ||
+    pathname === '/admin/login' ||
+    pathname.startsWith('/admin/login/');
 
   useEffect(() => {
-    // If it's the login page, allow immediately without restrictions
-    if (isLoginPage) {
+    // If it's a public admin route (opportunity page or login page), allow immediately
+    if (isPublicAdminRoute) {
       setIsAuthorized(true);
       return;
     }
 
-    // Always check if the admin is logged in
+    // Otherwise, check if the admin is logged in
     const authed = checkIsAdminAuthenticated(isHydrated, isLoggedIn, user, role);
 
     if (authed) {
       setIsAuthorized(true);
     } else {
-      // If not logged in, always go to landing page
+      // If not logged in, redirect to the admin login page
       setIsAuthorized(false);
-      router.replace('/');
+      router.replace('/admin/login');
     }
-  }, [pathname, isHydrated, isLoggedIn, user, role, isLoginPage, router]);
+  }, [pathname, isHydrated, isLoggedIn, user, role, isPublicAdminRoute, router]);
 
-  // If login page, render immediately
-  if (isLoginPage) {
+  // If public admin route, render immediately without auth checks
+  if (isPublicAdminRoute) {
     return <>{children}</>;
   }
 

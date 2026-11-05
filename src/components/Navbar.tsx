@@ -12,8 +12,8 @@ export default function Navbar() {
   const router = useRouter();
   const { role, notifications } = useStore();
 
-  // Auth and role selection pages have their own dedicated centered navigation
-  if (pathname.startsWith('/auth')) {
+  // Auth, role selection, and the dedicated /admin Area Manager hub render their own tailored headers
+  if (pathname.startsWith('/auth') || pathname === '/admin' || pathname === '/admin/') {
     return null;
   }
 
