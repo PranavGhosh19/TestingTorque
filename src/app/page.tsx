@@ -312,6 +312,34 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Exclusive Membership Card */}
+          <div className="max-w-4xl mx-auto mt-8 p-6 sm:p-8 rounded-[20px] bg-gradient-to-r from-[#11161D] via-[#101b17] to-[#11161D] border border-[#2DD4A0]/30 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden group">
+            <div className="space-y-2 text-left">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[#2DD4A0] text-[10px] font-mono font-bold uppercase">
+                  TORQUE CARE MEMBERSHIP
+                </span>
+                <span className="text-xs font-mono font-bold text-white/70 uppercase">
+                  GUARANTEED DAILY SERVICE
+                </span>
+              </div>
+              <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Want verified daily washing done for your car?
+              </h4>
+              <p className="text-xs text-white/65 max-w-xl leading-relaxed">
+                Upgrade to Torque Care Membership. Daily photo proof in your app, audit confirmed before 12 PM, standby backup washers so you never leave with a dirty car, and automatic money credits if not washed.
+              </p>
+            </div>
+
+            <Link
+              href="/membership"
+              className="px-6 py-3 rounded-full bg-[#2DD4A0] hover:bg-[#25B88A] text-slate-950 text-xs font-black uppercase tracking-wider shrink-0 flex items-center gap-2 shadow-lg shadow-[#2DD4A0]/20 transition-all active:scale-95"
+            >
+              <span>Explore Membership</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -744,7 +772,7 @@ export default function HomePage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pricing" className="hover:text-white transition-colors">
+                  <Link href="/membership#plans" className="hover:text-white transition-colors">
                     Plans &amp; Pricing
                   </Link>
                 </li>
