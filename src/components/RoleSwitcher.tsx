@@ -16,7 +16,7 @@ export default function RoleSwitcher() {
     setRole(newRole);
     if (newRole === 'owner') router.push('/owner/dashboard');
     else if (newRole === 'washer') router.push('/washer/dashboard');
-    else if (newRole === 'admin') router.push('/admin/dashboard');
+    else if (newRole === 'admin') router.push('/service_partner/dashboard');
   };
 
   return (
@@ -67,14 +67,14 @@ export default function RoleSwitcher() {
 
               <button
                 onClick={() => handleSelectRole('admin')}
-                className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-full text-[11px] font-medium transition-all ${
+                className={`flex flex-col items-center justify-center py-1.5 px-1.5 rounded-full text-[10px] font-medium transition-all ${
                   role === 'admin'
                     ? 'bg-white text-[#0A0D12] font-bold shadow-sm'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5 mb-0.5" />
-                <span>Admin</span>
+                <span className="leading-tight text-center">Service Partner</span>
               </button>
             </div>
 

@@ -45,7 +45,7 @@ export default function AdminSettingsPage() {
   const [aadhaarRaw, setAadhaarRaw] = useState('781290345612');
   const [aadhaarPhotoUrl, setAadhaarPhotoUrl] = useState<string | null>(null);
   const [aadhaarFileName, setAadhaarFileName] = useState<string>('');
-  const [role] = useState<'Area Manager'>('Area Manager');
+  const [role] = useState<'Service Partner'>('Service Partner');
 
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -209,7 +209,7 @@ export default function AdminSettingsPage() {
 
   const handleLogout = () => {
     logout();
-    router.replace('/admin/login');
+    router.replace('/service_partner/login');
   };
 
   return (
@@ -222,13 +222,13 @@ export default function AdminSettingsPage() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-bold text-blue-700 uppercase tracking-wider mb-1.5">
               <BadgeCheck className="w-3.5 h-3.5 text-blue-600" />
-              <span>Area Manager Profile</span>
+              <span>Service Partner Profile</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight">
-              Area Manager Settings
+              Service Partner Settings
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Verified identity, contact information, and Aadhaar documentation for Operations Area Management.
+              Verified identity, contact information, and Aadhaar documentation for Service Partner Fleet Management.
             </p>
           </div>
 
@@ -251,7 +251,7 @@ export default function AdminSettingsPage() {
             <div>
               <p className="font-bold text-blue-950">First-Time Setup Required</p>
               <p className="text-[11px] text-blue-800/90 mt-0.5">
-                Welcome! Your account was authenticated via Firebase Auth. Please complete your official Area Manager details below and save them to activate your Operations Console.
+                Welcome! Your account was authenticated via Firebase Auth. Please complete your official Service Partner details below and save them to activate your Operations Console.
               </p>
             </div>
           </div>
@@ -262,12 +262,12 @@ export default function AdminSettingsPage() {
             <div className="flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <div>
-                <span>Area Manager data successfully saved.</span>
+                <span>Service Partner data successfully saved.</span>
               </div>
             </div>
             <button
               type="button"
-              onClick={() => router.push('/admin/dashboard')}
+              onClick={() => router.push('/service_partner/dashboard')}
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer shrink-0 transition-colors"
             >
               <span>Go to Dashboard</span>
@@ -283,7 +283,7 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {/* Area Manager Profile Form Card */}
+        {/* Service Partner Profile Form Card */}
         <div className="max-w-2xl bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div className="flex items-center gap-3">
@@ -292,7 +292,7 @@ export default function AdminSettingsPage() {
               </div>
               <div>
                 <h2 className="text-base font-extrabold text-[#0B132B]">
-                  Area Manager Identity Profile
+                  Service Partner Identity Profile
                 </h2>
                 <p className="text-xs text-slate-500">
                   Verified identity, contact, and government documentation.
@@ -450,7 +450,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* 4. Role - Area Manager */}
+            {/* 4. Role - Service Partner */}
             <div>
               <label className="text-xs font-bold text-slate-700 block mb-1.5 flex items-center gap-1.5">
                 <Lock className="w-4 h-4 text-blue-600" />
@@ -464,11 +464,11 @@ export default function AdminSettingsPage() {
                   </span>
                 </div>
                 <span className="text-[10px] font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">
-                  Fixed Area Manager
+                  Fixed Service Partner
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 mt-1 block">
-                Saved in Firebase as <code className="font-mono text-slate-500">role: &quot;Area Manager&quot;</code>
+                Registered in Firebase Partner Verification Registry
               </span>
             </div>
 
@@ -482,12 +482,12 @@ export default function AdminSettingsPage() {
                 {isSaving ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Saving Area Manager Data...</span>
+                    <span>Saving Service Partner Data...</span>
                   </>
                 ) : (
                   <>
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Save Area Manager Data</span>
+                    <span>Save Service Partner Data</span>
                   </>
                 )}
               </button>

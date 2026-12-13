@@ -1210,8 +1210,8 @@ export async function verifyWasherPasswordInFirestore(
       return {
         success: false,
         error: cleanId.includes('@')
-          ? 'No washer partner registered with this email address. Please contact your Society Area Manager.'
-          : 'Mobile number not found in verified partner network. Please contact your Society Area Manager.',
+          ? 'No washer partner registered with this email address. Please contact your Society Service Partner.'
+          : 'Mobile number not found in verified partner network. Please contact your Society Service Partner.',
       };
     }
 

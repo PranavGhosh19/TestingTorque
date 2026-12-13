@@ -308,6 +308,28 @@ export interface DetailPackage {
 
 export type { WasherPartner, PayoutDisbursement } from './washerPartners';
 
+export type DocumentCategory = 'rc' | 'insurance' | 'puc' | 'dl' | 'other';
+
+export interface VehicleDocument {
+  id: string;
+  owner_id: string;
+  vehicle_id?: string;
+  vehicle_label?: string;
+  category: DocumentCategory;
+  title: string;
+  document_number?: string;
+  expiry_date?: string; // YYYY-MM-DD
+  file_url?: string;
+  file_name?: string;
+  file_type?: string;
+  notes?: string;
+  ocr_detected_category?: DocumentCategory;
+  ocr_confidence?: 'high' | 'medium' | 'low';
+  ocr_signals?: string[];
+  uploaded_at: string;
+  updated_at: string;
+}
+
 export interface LeadRegistration {
   id?: string;
   fullName: string;

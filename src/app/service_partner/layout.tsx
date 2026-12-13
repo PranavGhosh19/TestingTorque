@@ -16,12 +16,12 @@ export default function AdminLayout({
   const { isHydrated, isLoggedIn, user, role } = useStore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
 
-  // /admin is the public Area Manager business opportunity page, and /admin/login is the authentication page
+  // /service_partner is the public Service Partner onboarding page, and /service_partner/login is the authentication page
   const isPublicAdminRoute =
-    pathname === '/admin' ||
-    pathname === '/admin/' ||
-    pathname === '/admin/login' ||
-    pathname.startsWith('/admin/login/');
+    pathname === '/service_partner' ||
+    pathname === '/service_partner/' ||
+    pathname === '/service_partner/login' ||
+    pathname.startsWith('/service_partner/login/');
 
   useEffect(() => {
     // If it's a public admin route (opportunity page or login page), allow immediately
@@ -36,9 +36,9 @@ export default function AdminLayout({
     if (authed) {
       setIsAuthorized(true);
     } else {
-      // If not logged in, redirect to the admin login page
+      // If not logged in, redirect to the Service Partner login page
       setIsAuthorized(false);
-      router.replace('/admin/login');
+      router.replace('/service_partner/login');
     }
   }, [pathname, isHydrated, isLoggedIn, user, role, isPublicAdminRoute, router]);
 

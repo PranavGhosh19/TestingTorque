@@ -138,7 +138,7 @@ export default function GuidesHubPage() {
             <Link href="/guides" className="text-[#2DD4A0]">Guides</Link>
             <Link href="/car-wash-payment-calculator" className="hover:text-[#2DD4A0]">Calculator</Link>
             <Link href="/car-wash-tracking" className="hover:text-[#2DD4A0]">Tracking</Link>
-            <Link href="/pricing" className="hover:text-white">Pricing</Link>
+            <Link href="/membership#plans" className="hover:text-white">Membership &amp; Plans</Link>
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
           </div>

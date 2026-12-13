@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['lucide-react', 'framer-motion'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
+  },
   allowedDevOrigins: ['192.168.1.7', 'localhost', '127.0.0.1'],
   images: {
+    qualities: [75, 100],
     remotePatterns: [
       {
         protocol: 'https',
@@ -22,6 +25,20 @@ const nextConfig: NextConfig = {
         hostname: 'firebasestorage.googleapis.com',
       },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/admin',
+        destination: '/service_partner',
+        permanent: true,
+      },
+      {
+        source: '/admin/:path*',
+        destination: '/service_partner/:path*',
+        permanent: true,
+      },
+    ];
   },
 };
 

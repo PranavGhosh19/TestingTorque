@@ -64,22 +64,22 @@ export default function AdminSidebar() {
     {
       title: 'Operations',
       items: [
-        { href: '/admin/dashboard', label: 'Overview Dashboard', icon: Activity },
-        { href: '/admin/operations', label: 'Live Operations', icon: Layers },
-        { href: '/admin/complaints', label: 'Exceptions & Issues', icon: AlertTriangle },
+        { href: '/service_partner/dashboard', label: 'Overview Dashboard', icon: Activity },
+        { href: '/service_partner/operations', label: 'Live Operations', icon: Layers },
+        { href: '/service_partner/complaints', label: 'Exceptions & Issues', icon: AlertTriangle },
       ],
     },
     {
       title: 'Customers',
       items: [
-        { href: '/admin/customers', label: 'Owners & Vehicles', icon: Users },
+        { href: '/service_partner/customers', label: 'Owners & Vehicles', icon: Users },
       ],
     },
     {
       title: 'Washers',
       items: [
         {
-          href: '/admin/washers',
+          href: '/service_partner/washers',
           label: 'Washer Network',
           icon: Sparkles,
           badge: `${myWashersCount} Active`,
@@ -89,14 +89,14 @@ export default function AdminSidebar() {
     {
       title: 'Societies',
       items: [
-        { href: '/admin/societies', label: 'Societies & Capacity', icon: Building2 },
+        { href: '/service_partner/societies', label: 'Societies & Capacity', icon: Building2 },
       ],
     },
     {
       title: 'Platform',
       items: [
-        { href: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
-        { href: '/admin/settings', label: 'Settings', icon: Settings },
+        { href: '/service_partner/analytics', label: 'Analytics', icon: BarChart3 },
+        { href: '/service_partner/settings', label: 'Settings', icon: Settings },
       ],
     },
   ];

@@ -49,7 +49,7 @@ export default function AdminProfileCreationPage() {
   const [aadhaarRaw, setAadhaarRaw] = useState('');
   const [aadhaarPhotoUrl, setAadhaarPhotoUrl] = useState<string | null>(null);
   const [aadhaarFileName, setAadhaarFileName] = useState<string>('');
-  const role = 'Area Manager';
+  const role = 'Service Partner';
 
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -116,7 +116,7 @@ export default function AdminProfileCreationPage() {
             localStorage.setItem('torque_admin_profile_completed', 'true');
             const searchParams = new URLSearchParams(window.location.search);
             if (!searchParams.get('edit')) {
-              router.replace('/admin/dashboard');
+              router.replace('/service_partner/dashboard');
               return;
             }
           }
@@ -251,9 +251,9 @@ export default function AdminProfileCreationPage() {
 
       setSuccessMsg('Profile verified & saved successfully! Entering console...');
 
-      // Redirect into Admin Console Dashboard
+      // Redirect into Service Partner Console Dashboard
       setTimeout(() => {
-        router.push('/admin/dashboard');
+        router.push('/service_partner/dashboard');
       }, 700);
     } catch (err: any) {
       console.error('Error saving admin profile to Firebase:', err);
@@ -270,7 +270,7 @@ export default function AdminProfileCreationPage() {
       localStorage.removeItem('torque_admin_email');
       localStorage.removeItem('torque_logged_in');
     }
-    router.push('/admin/login');
+    router.push('/service_partner/login');
   };
 
   return (
@@ -289,7 +289,7 @@ export default function AdminProfileCreationPage() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight font-automotive-title">
-            Area Manager Profile Creation
+            Service Partner Profile Creation
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
             Register your official identity proofs. Your profile will be securely saved into Firebase to grant console permissions.
@@ -398,7 +398,7 @@ export default function AdminProfileCreationPage() {
                   </div>
                 </div>
 
-                {/* Role (Area Manager) */}
+                {/* Role (Service Partner) */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
                     <span className="flex items-center gap-1.5">

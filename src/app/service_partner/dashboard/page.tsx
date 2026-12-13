@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Operations Control Center
+              Service Partner Control Center
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight">
               Realtime Exceptions & Society Ops
@@ -301,7 +301,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
               <Link
-                href="/admin/societies"
+                href="/service_partner/societies"
                 className="text-xs font-bold text-blue-600 hover:underline"
               >
                 Manage All Societies →
@@ -335,7 +335,7 @@ export default function AdminDashboardPage() {
                         <div className="text-xs text-slate-400 mt-0.5">Enrolled societies in Firestore will appear here in real time.</div>
                         <div className="mt-3">
                           <Link
-                            href="/admin/societies"
+                            href="/service_partner/societies"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B132B] hover:bg-slate-800 text-white font-bold text-xs"
                           >
                             View Societies Directory
@@ -375,7 +375,7 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="p-4 text-right">
                           <Link
-                            href="/admin/societies"
+                            href="/service_partner/societies"
                             className="text-xs font-bold text-blue-600 hover:text-blue-800"
                           >
                             Manage →

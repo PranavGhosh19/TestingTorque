@@ -15,11 +15,13 @@ const STATIC_ASSETS = [
 
 // 1. CACHE MANAGEMENT: Pre-cache core shell on installation
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
-  );
+  if (self.location.hostname !== 'localhost' && self.location.hostname !== '127.0.0.1') {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.addAll(STATIC_ASSETS);
+      }).catch(() => {})
+    );
+  }
   self.skipWaiting();
 });
 
@@ -34,7 +36,7 @@ self.addEventListener('activate', (event) => {
           }
         })
       );
-    }).then(() => self.clients.claim())
+    }).then(() => self.clients.claim()).catch(() => {})
   );
 });
 
@@ -43,8 +45,13 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Skip non-GET and cross-origin requests
-  if (request.method !== 'GET' || url.origin !== self.location.origin) {
+  // Skip non-GET, cross-origin, and local development requests
+  if (
+    request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1'
+  ) {
     return;
   }
 
@@ -52,12 +59,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(request)
       .then((networkResponse) => {
-        // Cache successful GET responses for offline resilience
+        // Cache successful GET responses for offline resilience without throwing on quota limits
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseToCache);
-          });
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(request, responseToCache))
+            .catch(() => {});
         }
         return networkResponse;
       })

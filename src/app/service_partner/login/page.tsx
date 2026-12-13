@@ -30,10 +30,10 @@ export default function DedicatedAdminLoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // If already authenticated as admin, go straight to admin dashboard
+  // If already authenticated as Service Partner, go straight to dashboard
   React.useEffect(() => {
     if (checkIsAdminAuthenticated(isHydrated, isLoggedIn, user, role)) {
-      router.replace('/admin/dashboard');
+      router.replace('/service_partner/dashboard');
     }
   }, [isHydrated, isLoggedIn, user, role, router]);
 
@@ -42,7 +42,7 @@ export default function DedicatedAdminLoginPage() {
     const cleanEmail = email.trim().toLowerCase();
 
     if (!cleanEmail) {
-      setError('Please enter your official admin email address.');
+      setError('Please enter your official Service Partner email address.');
       return;
     }
 
@@ -52,7 +52,7 @@ export default function DedicatedAdminLoginPage() {
     }
 
     if (!password) {
-      setError('Please enter your admin password.');
+      setError('Please enter your partner password.');
       return;
     }
 
@@ -155,9 +155,9 @@ export default function DedicatedAdminLoginPage() {
         if (typeof window !== 'undefined') {
           localStorage.setItem('torque_admin_profile_completed', 'true');
         }
-        router.push('/admin/dashboard');
+        router.push('/service_partner/dashboard');
       } else {
-        router.push('/admin/profile-creation');
+        router.push('/service_partner/profile-creation');
       }
     } catch (err: any) {
       console.error('Admin login error:', err);
@@ -182,13 +182,13 @@ export default function DedicatedAdminLoginPage() {
           </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-[10px] font-black uppercase tracking-widest text-amber-400">
             <Lock className="w-3 h-3 text-amber-400" />
-            <span>Restricted Operations Console</span>
+            <span>Service Partner Portal</span>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight">
-            Torque Care Admin Login
+            Service Partner Login
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xs mx-auto leading-relaxed">
-            Authorized sign-in for Operations Supervisors and Regional Treasury Admins.
+            Authorized sign-in for Torque Care Service Partners and Fleet Supervisors.
           </p>
         </div>
 
@@ -242,7 +242,7 @@ export default function DedicatedAdminLoginPage() {
                     setPassword(e.target.value);
                     if (error) setError('');
                   }}
-                  placeholder="Enter admin password"
+                  placeholder="Enter partner password"
                   className="w-full bg-transparent px-3 py-1.5 text-sm font-bold text-white focus:outline-hidden tracking-normal font-sans placeholder:text-slate-500"
                 />
               </div>
@@ -253,7 +253,7 @@ export default function DedicatedAdminLoginPage() {
               disabled={loading}
               className="w-full py-4 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(245,158,11,0.25)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer disabled:opacity-50 mt-2"
             >
-              <span>{loading ? 'Verifying Admin Credentials...' : 'Authenticate & Access Console'}</span>
+              <span>{loading ? 'Verifying Partner Credentials...' : 'Authenticate & Access Console'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -262,7 +262,7 @@ export default function DedicatedAdminLoginPage() {
           <div className="pt-3 border-t border-white/10 text-center space-y-1">
             <p className="text-[10px] text-slate-400 leading-tight flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Immutable cryptographic audit trail active on all admin sessions.</span>
+              <span>Immutable cryptographic audit trail active on all Service Partner sessions.</span>
             </p>
           </div>
         </div>

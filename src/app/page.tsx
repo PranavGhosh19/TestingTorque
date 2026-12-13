@@ -66,7 +66,7 @@ export default function HomePage() {
       } catch (e) {
         // ignore
       }
-      router.replace(`/${targetRole}/dashboard`);
+      router.replace(targetRole === 'admin' ? '/service_partner/dashboard' : `/${targetRole}/dashboard`);
     }
   }, [isHydrated, isLoggedIn, role, router]);
 
@@ -84,12 +84,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0A0D12] text-white selection:bg-[#2DD4A0] selection:text-black overflow-x-hidden font-sans">
-      
+
       {/* ========================================================================= */}
       {/* 1. HERO SECTION — PURELY TO TRACK MISSED WASHES */}
       {/* ========================================================================= */}
       <section id="hero-section" className="relative min-h-[92vh] lg:min-h-[96vh] flex flex-col justify-between overflow-hidden border-b border-white/[0.08]">
-        
+
         {/* Cinematic Backdrop Image with Floor Glow */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -108,7 +108,7 @@ export default function HomePage() {
 
         {/* Floating Tracking Chips */}
         <div className="absolute inset-0 z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* CHIP 1: "Daily Wash Check • Yes / No" */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -263,7 +263,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       <section className="py-24 sm:py-32 bg-[#0A0D12] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Philosophy Banner */}
           <div className="max-w-3xl mx-auto text-center mb-20">
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 uppercase font-automotive-title">
@@ -277,7 +277,7 @@ export default function HomePage() {
           {/* Daily Wash Tracking Protocol Card */}
           <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-[20px] bg-[#11161D] border border-white/[0.08] flex flex-col justify-between space-y-8 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-80 h-80 bg-[#2DD4A0]/5 rounded-full blur-3xl pointer-events-none" />
-            
+
             <div className="space-y-4">
               <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#2DD4A0] uppercase">
                 FAIR BILLING &amp; SERVICE TRANSPARENCY
@@ -348,9 +348,9 @@ export default function HomePage() {
       {/* ========================================================================= */}
       <section className="py-24 sm:py-32 bg-[#11161D] border-y border-white/[0.08] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
+
             {/* Left Column: Context & Mechanics */}
             <div className="lg:col-span-6 space-y-8">
               <div className="space-y-4">
@@ -401,7 +401,7 @@ export default function HomePage() {
             {/* Right Column: Interactive Live Demo Card */}
             <div className="lg:col-span-6">
               <div className="p-6 sm:p-8 rounded-[24px] bg-[#161C25] border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6">
-                
+
                 {/* Header */}
                 <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                   <div className="flex items-center gap-3">
@@ -437,11 +437,10 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setDemoAnswer('yes')}
-                      className={`p-3 rounded-xl border font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        demoAnswer === 'yes'
+                      className={`p-3 rounded-xl border font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${demoAnswer === 'yes'
                           ? 'bg-[#2DD4A0] text-black border-[#2DD4A0] shadow-[0_0_20px_rgba(45,212,160,0.4)] scale-[1.02]'
                           : 'bg-[#161C25] text-white/70 border-white/10 hover:border-white/25 hover:text-white'
-                      }`}
+                        }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Yes, Cleaned</span>
@@ -450,11 +449,10 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setDemoAnswer('no')}
-                      className={`p-3 rounded-xl border font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        demoAnswer === 'no'
+                      className={`p-3 rounded-xl border font-bold text-xs font-mono transition-all flex items-center justify-center gap-2 cursor-pointer ${demoAnswer === 'no'
                           ? 'bg-amber-500 text-black border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-[1.02]'
                           : 'bg-[#161C25] text-white/70 border-white/10 hover:border-white/25 hover:text-white'
-                      }`}
+                        }`}
                     >
                       <XCircle className="w-4 h-4" />
                       <span>No, Missed</span>
@@ -519,7 +517,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       <section className="py-24 sm:py-32 bg-[#0A0D12] border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#2DD4A0] uppercase block">
               FREE TOOLS &amp; RESOURCES
@@ -629,7 +627,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       <section className="py-24 sm:py-32 bg-[#0A0D12]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-20">
             <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#2DD4A0] uppercase block mb-3">
               HOW IT WORKS
@@ -640,7 +638,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
+
             {/* Step 1 */}
             <div className="p-8 rounded-[20px] bg-[#11161D] border border-white/[0.08] hover:border-white/20 transition-all space-y-5">
               <span className="text-4xl font-bold font-mono text-[#2DD4A0]">01</span>

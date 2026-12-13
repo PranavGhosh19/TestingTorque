@@ -912,7 +912,7 @@ export default function MembershipPage() {
             </h2>
 
             <p className="text-sm text-slate-300 leading-relaxed font-normal">
-              Enter your society details and car model. Our local Area Manager will check active cleaner routes in your building and confirm your start date.
+              Enter your society details and car model. Our local Service Partner will check active cleaner routes in your building and confirm your start date.
             </p>
 
             <div className="space-y-3 pt-2 text-xs text-slate-300">
@@ -960,7 +960,7 @@ export default function MembershipPage() {
                 </h3>
                 <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
                   Thank you, <span className="text-white font-bold">{ownerName}</span>. Your request for{' '}
-                  <span className="text-[#2DD4A0] font-semibold">{societyName}</span> has been assigned to your society's Area Manager.
+                  <span className="text-[#2DD4A0] font-semibold">{societyName}</span> has been assigned to your society's Service Partner.
                   We will contact you on <span className="text-white font-mono">{ownerPhone}</span> within 2 hours to confirm your cleaner's morning schedule.
                 </p>
                 <div className="pt-4">
@@ -1116,7 +1116,7 @@ export default function MembershipPage() {
             },
             {
               q: 'How does the Backup Washer guarantee work if my regular washer is absent?',
-              a: 'Every society cluster has standby backup washers managed by the Torque Care Area Manager. If your assigned washer falls sick or takes emergency leave, the backup cleaner is automatically dispatched to cover your car. You never step out to an unwashed vehicle.',
+              a: 'Every society cluster has standby backup washers managed by the Torque Care Service Partner. If your assigned washer falls sick or takes emergency leave, the backup cleaner is automatically dispatched to cover your car. You never step out to an unwashed vehicle.',
             },
             {
               q: 'When do I get the photo proof and audit report?',

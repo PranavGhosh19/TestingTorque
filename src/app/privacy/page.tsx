@@ -106,7 +106,7 @@ export default function PrivacyPolicyPage() {
             <Link href="/" className="hover:text-white">Home</Link>
             <Link href="/guides" className="hover:text-white">Guides</Link>
             <Link href="/car-wash-payment-calculator" className="hover:text-[#2DD4A0]">Calculator</Link>
-            <Link href="/pricing" className="hover:text-white">Pricing</Link>
+            <Link href="/membership#plans" className="hover:text-white">Membership &amp; Plans</Link>
             <Link href="/privacy" className="text-[#2DD4A0]">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>

@@ -329,7 +329,7 @@ function VerifyForm() {
         await recordUserLogin(adminUser, 'phone_otp');
 
         setTimeout(() => {
-          router.push('/admin/dashboard');
+          router.push('/service_partner/dashboard');
         }, 300);
       } else {
         // Owner Role

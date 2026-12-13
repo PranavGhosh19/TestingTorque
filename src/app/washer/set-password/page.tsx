@@ -133,8 +133,8 @@ function SetPasswordContent() {
         } else {
           setErrorMessage(
             targetPhone
-              ? 'No washer partner found with this mobile number. Please check or contact your Society Area Manager.'
-              : 'No washer partner found with this email. Please check your email or contact your Society Area Manager.'
+              ? 'No washer partner found with this mobile number. Please check or contact your Society Service Partner.'
+              : 'No washer partner found with this email. Please check your email or contact your Society Service Partner.'
           );
         }
       } catch (err: any) {
@@ -633,7 +633,7 @@ function SetPasswordContent() {
               <span>TorqueCare Partner Security</span>
             </div>
             <p className="text-[10px] text-slate-400">
-              Contact your Society Operations Area Manager if you require assistance with your account.
+              Contact your Society Service Partner if you require assistance with your account.
             </p>
           </div>
         </div>

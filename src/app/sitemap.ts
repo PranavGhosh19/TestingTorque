@@ -17,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/membership`,
       lastModified: '2026-11-28',
     },
+    {
+      url: `${baseUrl}/service_partner`,
+      lastModified: '2026-11-30',
+    },
 
     // High-Intent Free Utilities & Tools
     {

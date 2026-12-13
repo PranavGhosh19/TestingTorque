@@ -29,7 +29,7 @@ export default function OwnerLoginPage() {
       } catch (e) {
         // ignore
       }
-      router.replace(`/${targetRole}/dashboard`);
+      router.replace(targetRole === 'admin' ? '/service_partner/dashboard' : `/${targetRole}/dashboard`);
     }
   }, [isHydrated, isLoggedIn, role, router]);
 

@@ -73,7 +73,7 @@ export default function WasherProfileDetailPage() {
     if (rawParam && !rawParam.startsWith('enc_') && id) {
       const encrypted = encryptWasherId(id);
       if (typeof window !== 'undefined') {
-        window.history.replaceState(null, '', `/admin/washers/${encrypted}`);
+        window.history.replaceState(null, '', `/service_partner/washers/${encrypted}`);
       }
     }
   }, [rawParam, id]);
@@ -223,7 +223,7 @@ export default function WasherProfileDetailPage() {
               The requested washer partner could not be located in your active roster.
             </p>
             <Link
-              href="/admin/washers"
+              href="/service_partner/washers"
               className="inline-block px-5 py-2.5 bg-[#0B132B] text-white font-bold text-xs rounded-xl"
             >
               Return to Washer Network
@@ -314,7 +314,7 @@ export default function WasherProfileDetailPage() {
         {/* Breadcrumb Navigation - Partner ID is hidden from the UI */}
         <div className="flex items-center justify-between">
           <Link
-            href="/admin/washers"
+            href="/service_partner/washers"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors group cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

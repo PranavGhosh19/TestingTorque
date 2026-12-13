@@ -2,22 +2,22 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { Home, Car, User } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Home, Car, FileText, User } from 'lucide-react';
 
 export default function OwnerBottomNav() {
   const pathname = usePathname();
-  const router = useRouter();
 
   const links = [
     { href: '/owner/dashboard', label: 'Home', icon: Home },
     { href: '/owner/vehicles', label: 'Vehicles', icon: Car },
+    { href: '/owner/documents', label: 'Documents', icon: FileText },
     { href: '/owner/profile', label: 'Profile', icon: User },
   ];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#0A0D12]/95 backdrop-blur-xl border-t border-white/[0.08] px-2 py-2 md:hidden">
-      <div className="grid grid-cols-3 max-w-md mx-auto">
+      <div className="grid grid-cols-4 max-w-md mx-auto">
         {links.map((link) => {
           const Icon = link.icon;
           const isActive = pathname === link.href || pathname.startsWith(link.href + '/');
@@ -25,9 +25,6 @@ export default function OwnerBottomNav() {
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => {
-                router.push(link.href);
-              }}
               className={`flex flex-col items-center justify-center py-1 transition-all ${
                 isActive ? 'text-white' : 'text-white/40 hover:text-white/70'
               }`}
